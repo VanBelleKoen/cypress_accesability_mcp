@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  INTENTIONALLY INACCESSIBLE PAGE – FOR CYPRESS A11Y TESTING     ║
+  ║  Every violation below is deliberate. Do NOT fix this file.     ║
+  ╚══════════════════════════════════════════════════════════════════╝
+
+  Violations deliberately included (axe-core rule → what's wrong):
+  ─────────────────────────────────────────────────────────────────
+  html-has-lang            → <html> has no lang attribute
+  document-title           → <title> is empty
+  meta-refresh             → <meta http-equiv="refresh"> auto-redirects
+  page-has-heading-one     → no <h1> anywhere; headings start at h3
+  heading-order            → h3 → h6 → h2 → h5, completely scrambled
+  landmark-one-main        → no <main> landmark
+  region                   → all content outside landmark regions
+  bypass                   → no skip link, no headings reachable
+  image-alt                → multiple <img> with no alt
+  image-redundant-alt      → alt text identical to adjacent caption
+  label                    → every input/textarea has no <label>
+  select-name              → <select> has no accessible name
+  button-name              → multiple <button> elements with no text / aria-label
+  link-name                → <a> elements with empty or no text
+  color-contrast           → near-invisible text on similar backgrounds
+  aria-hidden-focus        → aria-hidden="true" on a focusable element
+  aria-valid-attr          → invalid aria-* attribute names
+  aria-valid-attr-value    → aria-required set to "maybe"
+  aria-roles               → role="banana" is not a valid ARIA role
+  aria-allowed-attr        → aria-checked on a <div> with role="link"
+  duplicate-id             → id="box" used four times
+  duplicate-id-active      → id="act" on two focusable elements
+  duplicate-id-aria        → aria-labelledby pointing at duplicate id
+  tabindex                 → tabindex="9" and tabindex="50" destroy tab order
+  accesskeys               → same accesskey="z" on two different elements
+  scrollable-region-focusable → overflow:auto div is not focusable
+  frame-title              → <iframe> has no title attribute
+  marquee                  → deprecated <marquee> element
+  td-headers-attr          → <td headers=""> points to non-existent header ids
+  scope-attr-valid         → scope="diagonal" is not a valid value
+  audio-caption            → <audio autoplay> has no <track> captions
+  object-alt               → <object> has no fallback text / title
+-->
+<head>
+  <meta charset="utf-8">
+  <!-- meta-refresh: auto-redirect after 5 seconds, no user control -->
+  <meta http-equiv="refresh" content="99">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- document-title: intentionally empty title -->
+  <title></title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* color-contrast: near-invisible text on near-matching backgrounds */
+    body { background: #d8dadd; color: #c9cbd0; font-family: "Comic Sans MS", cursive; }
+    .ghost { color: #dcdee0; background: #d9dbde; padding: 4px; }
+    .tiny-bad { font-size: 8px; color: #c8cacc; background: #cacdd0; }
+    a { color: #c5c7cb; }
+    button { background: #d0d2d6; color: #caccce; border: none; }
+  </style>
+</head>
+<body class="theme-nightmare no-focus" onload="startChaos()">
+
+  <!-- ① NO LANDMARKS — everything dumped in bare divs -->
+  <div class="nightmare-wrap">
+
+    <!-- ② HEADING ORDER CHAOS — starts at h3, no h1 ever -->
+    <h3>Welcome To The Maze</h3>
+    <h6>sub heading that skips several levels</h6>
+    <h2>then jumps back up</h2>
+    <h5>and down again just because</h5>
+
+    <!-- ③ IMAGES WITHOUT ALT -->
+    <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=600&q=60">
+    <img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=600&q=60">
+    <!-- image-redundant-alt: alt identical to adjacent visible text -->
+    <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=600&q=60" alt="A cat sitting on a keyboard">
+    <p>A cat sitting on a keyboard</p>
+
+    <!-- ④ DUPLICATE IDs (four times) and aria-labelledby pointing at them -->
+    <div id="box" aria-labelledby="box">Section A</div>
+    <div id="box">Section B</div>
+    <div id="box">Section C</div>
+    <div id="box">Section D</div>
+
+    <!-- ⑤ INVALID ARIA -->
+    <!-- aria-valid-attr: "aria-banana" is not a real attribute -->
+    <div aria-banana="yes">invalid aria attribute</div>
+    <!-- aria-valid-attr-value: aria-required must be "true"/"false" -->
+    <div aria-required="maybe">bad aria value</div>
+    <!-- aria-roles: "banana" is not a valid ARIA role -->
+    <div role="banana">invalid role</div>
+    <!-- aria-allowed-attr: aria-checked is not allowed on role="link" -->
+    <div role="link" aria-checked="true" tabindex="0">wrong aria on role</div>
+
+    <!-- ⑥ ARIA-HIDDEN ON FOCUSABLE ELEMENTS -->
+    <a href="index.html" aria-hidden="true">hidden but focusable link</a>
+    <button aria-hidden="true">hidden but focusable button</button>
+
+    <!-- ⑦ UNLABELED FORM CONTROLS -->
+    <div>
+      <!-- no <label>, no aria-label, no aria-labelledby -->
+      <input class="nightmare-input" placeholder="mystery input">
+      <input class="nightmare-input" type="email" placeholder="your email maybe">
+      <input class="nightmare-input" type="password" placeholder="password?">
+      <input class="nightmare-input" type="number" placeholder="a number">
+      <input class="nightmare-input" type="checkbox">
+      <input class="nightmare-input" type="radio">
+      <textarea class="nightmare-input" rows="2">no label here either</textarea>
+      <!-- select-name -->
+      <select class="nightmare-select">
+        <option>pick a thing</option>
+        <option>thing 1</option>
+      </select>
+    </div>
+
+    <!-- ⑧ BUTTONS WITH NO NAME -->
+    <button></button>
+    <button><img src="https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=40&q=40"></button>
+    <button aria-label="">explicitly empty aria-label</button>
+
+    <!-- ⑨ LINKS WITH NO TEXT -->
+    <a href="index.html"></a>
+    <a href="index.html"><img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&w=40&q=40"></a>
+    <!-- link pointing nowhere meaningful -->
+    <a href="javascript:void(0)"></a>
+
+    <!-- ⑩ DUPLICATE FOCUSABLE IDs (duplicate-id-active) -->
+    <input id="act" type="text" placeholder="first">
+    <input id="act" type="text" placeholder="second (same id)">
+
+    <!-- ⑪ BROKEN TABINDEX ORDER -->
+    <!-- tabindex > 0 is an anti-pattern; these two fight each other -->
+    <button tabindex="50" accesskey="z">tab order 50</button>
+    <button tabindex="9" accesskey="z">tab order 9 — same accesskey!</button>
+
+    <!-- ⑫ SCROLLABLE REGION NOT KEYBOARD FOCUSABLE -->
+    <div style="overflow:auto; height:60px; width:200px; background:#d0d2d5; color:#b8bbbe; font-size:9px;">
+      This div scrolls but has no tabindex so keyboard users can never scroll it.
+      More text. More text. More text. More text. More text. More text.
+    </div>
+
+    <!-- ⑬ IFRAME WITHOUT TITLE -->
+    <iframe src="about:blank" width="200" height="60"></iframe>
+
+    <!-- ⑭ OBJECT WITHOUT FALLBACK -->
+    <object data="about:blank" type="text/html" width="100" height="40"></object>
+
+    <!-- ⑮ DATA TABLE WITHOUT HEADERS / BAD SCOPE -->
+    <table>
+      <tr>
+        <td scope="diagonal">col 1</td>
+        <td scope="diagonal">col 2</td>
+      </tr>
+      <tr>
+        <!-- td headers pointing to ids that don't exist -->
+        <td headers="ghost1 ghost2">aaa</td>
+        <td headers="ghost3">bbb</td>
+      </tr>
+    </table>
+
+    <!-- ⑯ DEPRECATED MARQUEE -->
+    <marquee behavior="alternate" scrollamount="20" class="blinky">
+      FAST MOVING TEXT — bad for vestibular disorders and screen readers
+    </marquee>
+
+    <!-- ⑰ AUTOPLAY AUDIO WITHOUT CAPTIONS -->
+    <audio autoplay loop>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+      <!-- no <track kind="captions"> -->
+    </audio>
+
+    <!-- ⑱ GHOST / NEAR-INVISIBLE TEXT (color-contrast) -->
+    <p class="ghost">You probably cannot read this at all.</p>
+    <p class="tiny-bad">This is 8 px light grey on a slightly different light grey background.</p>
+
+  </div>
+
+  <script>
+    function startChaos() {
+      // Block Tab key so keyboard users cannot navigate at all
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

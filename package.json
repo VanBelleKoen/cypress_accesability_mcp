@@ -1,0 +1,9 @@
+{
+  "name": "cypress-e2e-tests",
+  "scripts": {
+    "test": "npx cypress run --record --key 459f2e54-d45c-486d-9fd4-1720e5baccad"
+  },
+  "dependencies": {
+    "cypress": "^15.13.1"
+  }
+}

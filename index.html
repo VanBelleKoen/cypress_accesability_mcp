@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accessible Meadow | A11y Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-accessible">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <p class="eyebrow">Silly Accessibility Test Site</p>
+    <h1>Accessible Meadow</h1>
+    <p class="subtitle">This page is intentionally built to be keyboard-friendly, screen-reader friendly, and high contrast.</p>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        <li><a aria-current="page" href="index.html">Accessible page</a></li>
+        <li><a href="nightmare.html">A11y nightmare page</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container" role="main">
+    <section aria-labelledby="welcome-title" class="card">
+      <h2 id="welcome-title">Welcome</h2>
+      <p>
+        Every interactive element on this page is reachable with a keyboard, labels are explicit,
+        and structure uses semantic HTML landmarks.
+      </p>
+    </section>
+
+    <section aria-labelledby="features-title" class="card">
+      <h2 id="features-title">Accessibility Features</h2>
+      <ul>
+        <li>Skip link for keyboard users</li>
+        <li>Clear heading structure</li>
+        <li>Visible focus states</li>
+        <li>Text alternatives for informative images</li>
+        <li>Proper form labels and helpful error messaging hooks</li>
+      </ul>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1459666644539-a9755287d6b0?auto=format&fit=crop&w=1200&q=80" alt="Sunlit meadow with a winding footpath and wildflowers.">
+        <figcaption>A calm meadow: decorative for this demo, but still described.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="form-title" class="card">
+      <h2 id="form-title">Accessible Contact Form</h2>
+      <form novalidate>
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-help">
+          <p id="email-help" class="help">We only use this for demo notifications.</p>
+        </div>
+        <div class="form-row">
+          <label for="topic">Topic</label>
+          <select id="topic" name="topic">
+            <option value="">Please select one</option>
+            <option>General question</option>
+            <option>Feedback</option>
+            <option>Bug report</option>
+          </select>
+        </div>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

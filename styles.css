@@ -1,0 +1,257 @@
+:root {
+  --paper: #fdf8ee;
+  --ink: #1f1f1a;
+  --mint: #89d8b1;
+  --sun: #ffd166;
+  --ember: #c43d2f;
+  --night-ink: #0e1116;
+  --night-bg-a: #f3f4f5;
+  --night-bg-b: #d9dbde;
+  --night-faint: #b9bbc0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+.theme-accessible {
+  background:
+    radial-gradient(circle at 85% 5%, rgba(137, 216, 177, 0.45), transparent 35%),
+    linear-gradient(155deg, var(--paper), #fffaf1 55%, #f7f1e5);
+  min-height: 100vh;
+}
+
+.site-header {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2f6f55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", Georgia, serif;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.subtitle {
+  max-width: 60ch;
+  margin: 0.4rem 0 1.4rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.7rem;
+  color: #133d2f;
+  border: 2px solid #4f9f7b;
+  background: #e5f8ee;
+}
+
+.nav-list a[aria-current="page"] {
+  background: var(--sun);
+  border-color: #836200;
+  color: #3a2b00;
+}
+
+.container {
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 2.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  background: #ffffffed;
+  border: 1px solid #d7d6c8;
+  border-radius: 1rem;
+  padding: 1.1rem 1rem;
+  box-shadow: 0 8px 26px rgba(25, 20, 5, 0.08);
+}
+
+figure {
+  margin: 1rem 0 0;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 0.8rem;
+}
+
+.form-row {
+  margin-bottom: 0.9rem;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+input,
+select,
+button,
+textarea {
+  font: inherit;
+}
+
+input,
+select {
+  width: min(26rem, 100%);
+  border: 2px solid #75766e;
+  border-radius: 0.55rem;
+  padding: 0.52rem 0.65rem;
+  background: #fff;
+}
+
+button {
+  border: 2px solid #6e1f17;
+  background: var(--ember);
+  color: #fff;
+  border-radius: 0.55rem;
+  padding: 0.56rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.help {
+  margin: 0.35rem 0 0;
+  color: #40453f;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -100%;
+  background: #000;
+  color: #fff;
+  padding: 0.7rem;
+  border-radius: 0.45rem;
+  z-index: 999;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #002e78;
+  outline-offset: 2px;
+}
+
+.theme-nightmare {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--night-bg-a),
+    var(--night-bg-a) 11px,
+    var(--night-bg-b) 11px,
+    var(--night-bg-b) 22px
+  );
+  color: var(--night-faint);
+  font-family: "Comic Sans MS", "Papyrus", cursive;
+  overflow-x: hidden;
+}
+
+.nightmare-wrap {
+  width: 94vw;
+  margin: 0 auto;
+  transform: rotate(0.7deg);
+}
+
+.nightmare-title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #b2b4b8;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.blinky {
+  animation: blink 0.16s linear infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.tiny {
+  font-size: 9px;
+  max-width: 360px;
+}
+
+.fake-link,
+.fake-button {
+  color: #bec0c6;
+  text-decoration: underline;
+  margin-right: 0.75rem;
+  cursor: default;
+}
+
+.floating {
+  position: absolute;
+  top: 8rem;
+  right: 1rem;
+  width: 230px;
+  background: #d3d5d9;
+  color: #b0b2b7;
+  border: 1px dashed #c9ccd1;
+  padding: 0.5rem;
+}
+
+.nightmare-input,
+.nightmare-select {
+  border: 0;
+  background: #d7d9dd;
+  color: #b5b8be;
+  margin-bottom: 0.4rem;
+  width: 180px;
+}
+
+.no-focus :focus {
+  outline: none !important;
+}
+
+@media (max-width: 700px) {
+  .floating {
+    position: static;
+    width: auto;
+    margin-top: 1rem;
+  }
+}
